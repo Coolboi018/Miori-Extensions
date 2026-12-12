@@ -1,5 +1,5 @@
 {
-  "version": 5,
-  "changelog": "Added ani.pm (via ume.to): 9 subtitle tracks, intro/outro markers, signed HLS.",
-  "manifests": ["example.json", "mega.json", "filmu.json", "anikoto.json", "zoko.json", "anipm.json"]
+  "version": 8,
+  "changelog": "Added HiAnime (data-only manifest): browse search, episode list, HD-1 MegaPlay player.",
+  "manifests": ["example.json", "mega.json", "filmu.json", "anikoto.json", "zoko.json", "anipm.json", "anisuge.json", "animekai.json", "hianime.json"]
 }

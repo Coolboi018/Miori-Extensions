@@ -1,0 +1,75 @@
+{
+  "contractVersion": 1,
+  "id": "animekai",
+  "label": "AnimeKai",
+  "version": "1.0.0",
+  "requiresTools": ["mega-embed"],
+  "capabilities": { "subtitles": true, "skipMarkers": true, "thumbnails": false },
+  "match": { "probe": "episodes", "minItems": 1 },
+  "episodes": {
+    "steps": [
+      {
+        "url": "https://animekai.cz/ajax/anime/search?keyword={title}",
+        "headers": { "X-Requested-With": "XMLHttpRequest" },
+        "jsonPath": "$.result.html",
+        "regex": "<a class=\"item\" href=\"([^\"]+)\"[\\s\\S]*?class=\"name d-title\"[^>]*>([^<]*)<",
+        "closest": { "name": "$2", "value": "$1" },
+        "save": "page"
+      },
+      {
+        "url": "{page}",
+        "regex": "id=\"watch-main\"[^>]*data-id=\"(\\d+)\"",
+        "save": "aid"
+      },
+      {
+        "url": "https://animekai.cz/ajax/episode/list/{aid}",
+        "headers": { "X-Requested-With": "XMLHttpRequest" },
+        "unescape": true
+      }
+    ],
+    "html": {
+      "item": "<li title=\"([^\"]*)\"[\\s\\S]*?data-num=\"(\\d+)\"",
+      "number": "$2",
+      "title": "$1"
+    },
+    "dedupeBy": "number"
+  },
+  "resolve": {
+    "steps": [
+      {
+        "url": "https://animekai.cz/ajax/anime/search?keyword={title}",
+        "headers": { "X-Requested-With": "XMLHttpRequest" },
+        "jsonPath": "$.result.html",
+        "regex": "<a class=\"item\" href=\"([^\"]+)\"[\\s\\S]*?class=\"name d-title\"[^>]*>([^<]*)<",
+        "closest": { "name": "$2", "value": "$1" },
+        "save": "page"
+      },
+      {
+        "url": "{page}",
+        "regex": "id=\"watch-main\"[^>]*data-id=\"(\\d+)\"",
+        "save": "aid"
+      },
+      {
+        "url": "https://animekai.cz/ajax/episode/list/{aid}",
+        "headers": { "X-Requested-With": "XMLHttpRequest" },
+        "unescape": true,
+        "regex": "data-num=\"{ep}\"[^>]*?data-ids=\"([^\"]+)\"",
+        "save": "ids"
+      },
+      {
+        "url": "https://animekai.cz/ajax/server/list?servers={ids}",
+        "headers": { "X-Requested-With": "XMLHttpRequest" },
+        "unescape": true,
+        "regex": "data-link-id=\"([^\"]+)\"",
+        "save": "lid"
+      },
+      {
+        "url": "https://animekai.cz/ajax/server?get={lid}",
+        "headers": { "X-Requested-With": "XMLHttpRequest" }
+      }
+    ],
+    "stream": { "jsonPath": "$.result.url" },
+    "embed": "mega-embed",
+    "quality": "AnimeKai"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "contractVersion": 1,
+  "id": "anisuge",
+  "label": "AniSuge",
+  "version": "1.0.0",
+  "requiresTools": ["mega-embed"],
+  "capabilities": { "subtitles": true, "skipMarkers": true, "thumbnails": false },
+  "match": { "probe": "episodes", "minItems": 1 },
+  "episodes": {
+    "steps": [
+      {
+        "url": "https://anisuge.tv/ajax/anime/search?keyword={title}",
+        "headers": { "X-Requested-With": "XMLHttpRequest" },
+        "jsonPath": "$.result.html",
+        "regex": "<a class=\"item\" href=\"([^\"]+)\"[\\s\\S]*?class=\"name\"[^>]*>([^<]*)<[\\s\\S]*?class=\"subname\"[^>]*>([^<]*)<",
+        "closest": { "name": "$2 $3", "value": "$1" },
+        "save": "page"
+      },
+      {
+        "url": "{page}",
+        "regex": "data-id=\"(\\d+)\" data-url=",
+        "save": "aid"
+      },
+      {
+        "url": "https://anisuge.tv/ajax/episode/list/{aid}",
+        "headers": { "X-Requested-With": "XMLHttpRequest" },
+        "unescape": true
+      }
+    ],
+    "html": {
+      "item": "<a href=\"#\" data-id=\"\\d+\"[\\s\\S]*?data-num=\"([^\"]*)\"[\\s\\S]*?data-slug=\"(\\d+)\"",
+      "number": "$2",
+      "title": "$1"
+    },
+    "dedupeBy": "number"
+  },
+  "resolve": {
+    "steps": [
+      {
+        "url": "https://anisuge.tv/ajax/anime/search?keyword={title}",
+        "headers": { "X-Requested-With": "XMLHttpRequest" },
+        "jsonPath": "$.result.html",
+        "regex": "<a class=\"item\" href=\"([^\"]+)\"[\\s\\S]*?class=\"name\"[^>]*>([^<]*)<[\\s\\S]*?class=\"subname\"[^>]*>([^<]*)<",
+        "closest": { "name": "$2 $3", "value": "$1" },
+        "save": "page"
+      },
+      {
+        "url": "{page}",
+        "regex": "data-id=\"(\\d+)\" data-url=",
+        "save": "aid"
+      },
+      {
+        "url": "https://anisuge.tv/ajax/episode/list/{aid}",
+        "headers": { "X-Requested-With": "XMLHttpRequest" },
+        "unescape": true,
+        "regex": "data-slug=\"{ep}\"[^>]*data-ids=\"([^\"]+)\"",
+        "save": "ids"
+      },
+      {
+        "url": "https://anisuge.tv/ajax/server/list?servers={ids}",
+        "headers": { "X-Requested-With": "XMLHttpRequest" },
+        "unescape": true,
+        "regex": "data-sv-id=\"[^\"]+\" data-link-id=\"([^\"]+)\"",
+        "save": "lid"
+      },
+      {
+        "url": "https://anisuge.tv/ajax/server?get={lid}",
+        "headers": { "X-Requested-With": "XMLHttpRequest" }
+      }
+    ],
+    "stream": { "jsonPath": "$.result.url" },
+    "embed": "mega-embed",
+    "quality": "AniSuge"
+  }
+}
