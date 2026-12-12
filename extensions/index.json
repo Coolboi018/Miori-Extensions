@@ -1,5 +1,5 @@
 {
   "version": 8,
   "changelog": "Added HiAnime (data-only manifest): browse search, episode list, HD-1 MegaPlay player.",
-  "manifests": ["example.json", "mega.json", "filmu.json", "anikoto.json", "zoko.json", "anipm.json", "anisuge.json", "animekai.json", "hianime.json"]
+  "manifests": ["mega.json", "filmu.json", "anikoto.json", "zoko.json", "anipm.json", "anisuge.json", "animekai.json", "hianime.json"]
 }
