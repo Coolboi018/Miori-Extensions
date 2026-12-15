@@ -3,7 +3,7 @@
   "id": "gotaku",
   "label": "Gotaku",
   "version": "1.0.0",
-  "capabilities": { "subtitles": true, "skipMarkers": true, "thumbnails": false, "dub": true },
+  "capabilities": { "subtitles": true, "skipMarkers": true, "thumbnails": false },
   "match": { "transform": "gotaku-match" },
   "episodes": { "transform": "gotaku-episodes", "emptyIsFailure": true },
   "resolve": { "transform": "gotaku-flow" }

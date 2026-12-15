@@ -1,5 +1,5 @@
 {
-  "version": 11,
-  "changelog": "Added Anigato (anigato.lol): AniList-id catalog, sub and dub HLS sources, WEBVTT subtitles and skip markers.",
+  "version": 12,
+  "changelog": "Sub-only source lists: removed dub rows from Anigato, Gotaku and Bingr sources until the app supports an audio-language choice.",
   "manifests": ["mega.json", "filmu.json", "anikoto.json", "zoko.json", "anipm.json", "gotaku.json", "anigato.json", "anisuge.json", "animekai.json", "hianime.json"]
 }
