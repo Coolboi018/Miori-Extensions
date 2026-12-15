@@ -1,0 +1,10 @@
+{
+  "contractVersion": 1,
+  "id": "anigato",
+  "label": "Anigato",
+  "version": "1.0.0",
+  "capabilities": { "subtitles": true, "skipMarkers": true, "thumbnails": false, "dub": true },
+  "match": { "transform": "anigato-match" },
+  "episodes": { "transform": "anigato-episodes", "emptyIsFailure": true },
+  "resolve": { "transform": "anigato-flow", "signed": false }
+}

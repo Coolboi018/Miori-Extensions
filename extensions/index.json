@@ -1,5 +1,5 @@
 {
-  "version": 10,
-  "changelog": "Added Gotaku (gotaku.to / gotaku.ch / gotaku.li): large AniList-matched catalog, upcoming episodes, soft sub / hard sub / dub and skip markers.",
-  "manifests": ["mega.json", "filmu.json", "anikoto.json", "zoko.json", "anipm.json", "gotaku.json", "anisuge.json", "animekai.json", "hianime.json"]
+  "version": 11,
+  "changelog": "Added Anigato (anigato.lol): AniList-id catalog, sub and dub HLS sources, WEBVTT subtitles and skip markers.",
+  "manifests": ["mega.json", "filmu.json", "anikoto.json", "zoko.json", "anipm.json", "gotaku.json", "anigato.json", "anisuge.json", "animekai.json", "hianime.json"]
 }
