@@ -1,5 +1,5 @@
 {
-  "version": 8,
-  "changelog": "Added HiAnime (data-only manifest): browse search, episode list, HD-1 MegaPlay player.",
-  "manifests": ["mega.json", "filmu.json", "anikoto.json", "zoko.json", "anipm.json", "anisuge.json", "animekai.json", "hianime.json"]
+  "version": 10,
+  "changelog": "Added Gotaku (gotaku.to / gotaku.ch / gotaku.li): large AniList-matched catalog, upcoming episodes, soft sub / hard sub / dub and skip markers.",
+  "manifests": ["mega.json", "filmu.json", "anikoto.json", "zoko.json", "anipm.json", "gotaku.json", "anisuge.json", "animekai.json", "hianime.json"]
 }
