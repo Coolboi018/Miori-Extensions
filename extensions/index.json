@@ -1,5 +1,5 @@
 {
-  "version": 12,
-  "changelog": "Sub-only source lists: removed dub rows from Anigato, Gotaku and Bingr sources until the app supports an audio-language choice.",
-  "manifests": ["mega.json", "filmu.json", "anikoto.json", "zoko.json", "anipm.json", "gotaku.json", "anigato.json", "anisuge.json", "animekai.json", "hianime.json"]
+  "version": 14,
+  "changelog": "Audio language: sub/dub capability on Bingr, Anikoto, ani.pm and Gotaku.",
+  "manifests": ["mega.json", "filmu.json", "anikoto.json", "zoko.json", "anipm.json", "gotaku.json", "anisuge.json", "animekai.json", "hianime.json"]
 }

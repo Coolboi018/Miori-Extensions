@@ -3,7 +3,7 @@
   "id": "anipm",
   "label": "ani.pm",
   "version": "1.0.0",
-  "capabilities": { "subtitles": true, "skipMarkers": true, "thumbnails": false },
+  "capabilities": { "subtitles": true, "skipMarkers": true, "thumbnails": false, "dub": true },
   "match": { "transform": "anipm-match" },
   "episodes": { "transform": "anipm-episodes", "emptyIsFailure": true },
   "resolve": { "transform": "anipm-flow", "signed": true }
