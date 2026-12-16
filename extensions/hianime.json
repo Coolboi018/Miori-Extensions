@@ -3,27 +3,50 @@
   "id": "hianime",
   "label": "HiAnime",
   "version": "1.0.0",
-  "requiresTools": ["mega-embed"],
-  "capabilities": { "subtitles": true, "skipMarkers": true, "thumbnails": false },
-  "match": { "probe": "episodes", "minItems": 1 },
+  "requiresTools": [
+    "mega-embed"
+  ],
+  "capabilities": {
+    "subtitles": true,
+    "skipMarkers": true,
+    "thumbnails": false,
+    "dub": true
+  },
+  "match": {
+    "probe": "episodes",
+    "minItems": 1
+  },
   "episodes": {
     "steps": [
       {
         "url": "https://hianime.fm/browse?keyword={title}",
-        "headers": { "Accept": "text/html,application/xhtml+xml", "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36" },
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+        },
         "regex": "<a href=\"https://hianime\\.fm/watch/([^\"]+)\"[\\s\\S]{0,200}?title=\"([^\"]*)\"",
-        "closest": { "name": "$2", "value": "$1" },
+        "closest": {
+          "name": "$2",
+          "value": "$1"
+        },
         "save": "slug"
       },
       {
         "url": "https://hianime.fm/watch/{slug}",
-        "headers": { "Accept": "text/html,application/xhtml+xml", "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36" },
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+        },
         "regex": "id=\"ani_detail\"[^>]*data-anime-id=\"(\\d+)\"",
         "save": "aid"
       },
       {
         "url": "https://hianime.fm/api/theme/episode/list/{aid}",
-        "headers": { "X-Requested-With": "XMLHttpRequest", "Accept": "application/json", "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36" },
+        "headers": {
+          "X-Requested-With": "XMLHttpRequest",
+          "Accept": "application/json",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+        },
         "unescape": true
       }
     ],
@@ -38,28 +61,46 @@
     "steps": [
       {
         "url": "https://hianime.fm/browse?keyword={title}",
-        "headers": { "Accept": "text/html,application/xhtml+xml", "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36" },
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+        },
         "regex": "<a href=\"https://hianime\\.fm/watch/([^\"]+)\"[\\s\\S]{0,200}?title=\"([^\"]*)\"",
-        "closest": { "name": "$2", "value": "$1" },
+        "closest": {
+          "name": "$2",
+          "value": "$1"
+        },
         "save": "slug"
       },
       {
         "url": "https://hianime.fm/watch/{slug}",
-        "headers": { "Accept": "text/html,application/xhtml+xml", "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36" },
+        "headers": {
+          "Accept": "text/html,application/xhtml+xml",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+        },
         "regex": "id=\"ani_detail\"[^>]*data-anime-id=\"(\\d+)\"",
         "save": "aid"
       },
       {
         "url": "https://hianime.fm/api/theme/episode/list/{aid}",
-        "headers": { "X-Requested-With": "XMLHttpRequest", "Accept": "application/json", "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36" },
+        "headers": {
+          "X-Requested-With": "XMLHttpRequest",
+          "Accept": "application/json",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+        },
         "unescape": true,
         "regex": "data-number=\"{ep}\"[\\s\\S]{0,160}?data-id=\"(\\d+)\"",
         "save": "epid"
       },
       {
         "url": "https://hianime.fm/api/theme/episode/servers?episodeId={epid}",
-        "headers": { "X-Requested-With": "XMLHttpRequest", "Accept": "application/json", "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36" },
-        "unescape": true
+        "headers": {
+          "X-Requested-With": "XMLHttpRequest",
+          "Accept": "application/json",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+        },
+        "unescape": true,
+        "section": "data-type=\"{audio}\"[\\s\\S]*"
       }
     ],
     "stream": {
@@ -67,6 +108,7 @@
       "decode": "base64"
     },
     "embed": "mega-embed",
-    "quality": "HiAnime"
+    "quality": "HiAnime",
+    "audioFromRequest": true
   }
 }
